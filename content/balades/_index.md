@@ -10,20 +10,20 @@ draft: false
 #  description: A sub-title or description for the photo
 # nombre pair, affiche à gauche, impair, affiche à droite.
 resources:
+- src: "/balades/photos_Menez_Hom-page001.jpg"
+  weight: 10
+- src: "/balades/photos_Menez_Hom-page002.jpg"
+  weight: 15
 - src: "/balades/photos_Audierne_Pors_Poulhan-page001.jpg"
-  weight: 470
+  weight: 20
 - src: "/balades/photos_Audierne_Pors_Poulhan-page002.jpg"
-  weight: 475
+  weight: 25
 - src: "/balades/photos_Erdeven-page001.jpg"
-  weight: 480
+  weight: 30
 - src: "/balades/photos_Erdeven-page002.jpg"
-  weight: 485
+  weight: 35
 - src: "/balades/photos_baie_des_Trepasses-page001.jpg"
-  weight: 490
+  weight: 40
 - src: "/balades/photos_baie_des_Trepasses-page002.jpg"
-  weight: 495
-- src: "/balades/photos_Gouezec-page001.jpg"
-  weight: 500
-- src: "/balades/photos_Gouezec-page002.jpg"
-  weight: 505
+  weight: 45
 ---
