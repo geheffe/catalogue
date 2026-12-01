@@ -2,33 +2,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="keywords" content="{{ with .Site.Params.keywords }}{{ . }}{{ end }}">
 
-<!-- Titre de la page principal pour Google (dynamique via Hugo) -->
-<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-<!-- (La description est gérée automatiquement par Hugo depuis config.toml) -->
-<!-- Balises Open Graph pour Telegram/Facebook -->
-<meta property="og:title" content="Françoise BOTREL REY - Artiste peintre" />
-<meta property="og:description" content="Françoise Botrel Rey, ma peinture sur le nuage !" />
-<meta property="og:url" content="https://geheffe.github.io/catalogue/" />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://geheffe.github.io/catalogue/images/vignette_apercu.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-
-<!-- Balise spécifique pour suggérer l'image à Google -->
-<meta name="thumbnail" content="https://geheffe.github.io/catalogue/images/vignette_apercu.jpg">
-
 {{ $description := $.Param "description" }}
 {{- with $description }}<meta name="description" content="{{ . }}">{{ end }}
 {{ $author := .Params.author.name | default .Site.Params.author.name }}
 {{ $authorEmail := .Params.author.email | default .Site.Params.author.email }}
 {{- with $author }}<meta name="author" content="{{ . }}{{- with $authorEmail }} <{{ . }}>{{end}}">{{ end }}
- {{/* favicons */}}
-<link rel="shortcut icon" href="{{"favicon.ico" | relURL }}" />
-<link rel="icon" type="image/png" sizes="96x96" href="{{"favicon-96x96.png" | relURL }}"/>
-<link rel="icon" type="image/svg+xml" href="{{"favicon.svg" | relURL}}"/>
-<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}"/>
-<link rel="manifest" href="{{ "site.webmanifest" | relURL }}" />
+<link rel="icon" href="{{ .Site.Params.favicon | relURL }}">
+<link rel="shortcut icon" href="{{ .Site.Params.favicon | relURL }}">
 
 {{- partial "scratch_set_retalbumthumb.html" . }}
 {{- /* Note that the Scratch below must come from . context, not $ */}}
@@ -46,14 +26,7 @@
 <link href="{{ .RelPermalink }}" rel="feed" type="application/rss+xml" title="{{ $.Site.Title }}">
 {{ end }}
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T2GZF6D03D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-T2GZF6D03D');
-</script>
+{{ template "_internal/google_analytics.html" . }}
 
 {{- $font_awesome := resources.Get "css/font-awesome.min.css" -}}
 {{- $google_font := resources.Get "css/source-sans-pro.css" -}}
