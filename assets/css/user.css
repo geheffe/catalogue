@@ -1,5 +1,34 @@
 /* Override this by placing your own custom "user.css" in your "assets/css" directory.  When you do, this file will automatically be ignored! */
 
+/* ============================================
+   Surcharges personnelles
+   ============================================ */
+
+/* Type : couleur et taille du texte courant */
+body, input, select, textarea {
+  color: #ffd700;
+  font-size: 19pt;
+}
+
+/* Même point de rupture que main.css */
+@media screen and (max-width: 1680px) {
+  body, input, select, textarea {
+    font-size: 13pt;
+  }
+}
+
+/* Couleur des liens */
+a {
+  color: #5ab4db;
+}
+
+/* Footer : copyright en doré et légèrement plus grand */
+#footer .copyright {
+  color: #ffd700;
+  font-size: 1em;
+}
+/*************************************************************/
+
 strong {
     color: inherit; /* ou la couleur or du thème */
     font-weight: bold;

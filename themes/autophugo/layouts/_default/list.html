@@ -1,4 +1,5 @@
 {{ define "main" }}
+
     {{- /* Things in site config */}}
     {{- $thumb_width := default 480 ($.Param "thumb_width") }}
     {{- $full_width := default 960 ($.Param "full_width") }}
@@ -26,8 +27,8 @@
             {{- errorf (printf "When processing '%s', no thumbnail image found for: %s" $.Page.File.Path $title) }}
         {{- else }}
             {{- $.Scratch.Set "orientation" 1 }}
-            {{- with $image.Meta }}
-                {{- if .Orientation }}{{ $.Scratch.Set "orientation" .Orientation }}{{ end }}
+            {{- with $image.Exif }}
+                {{- $.Scratch.Set "orientation" .Tags.Orientation }}
             {{- end }}
             {{- $orientation := $.Scratch.Get "orientation" }}
             {{- /* TODO: handle flipped orientations */}}
@@ -103,8 +104,8 @@
         {{- end }}
 
         {{- $.Scratch.Set "orientation" 1 }}
-        {{- with $elem_val.Meta }}
-            {{- if .Orientation }}{{ $.Scratch.Set "orientation" .Orientation }}{{ end }}
+        {{- with $elem_val.Exif }}
+            {{- $.Scratch.Set "orientation" .Tags.Orientation }}
         {{- end }}
         {{- $orientation := $.Scratch.Get "orientation" }}
         {{- /* TODO: handle flipped orientations */}}
