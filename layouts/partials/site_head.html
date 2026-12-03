@@ -1,6 +1,38 @@
 <!-- Override this file in your site's layout to embed custom content in HEAD -->
+<!-- Titre de la page principal pour Google (dynamique via Hugo) -->
+<title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+<!-- (La description est gérée automatiquement par Hugo depuis config.toml) -->
+<!-- Balises Open Graph pour Telegram/Facebook -->
+<meta property="og:title" content="Françoise BOTREL REY - Artiste peintre" />
+<meta property="og:description" content="Françoise Botrel Rey, ma peinture sur le nuage !" />
+<meta property="og:url" content="https://geheffe.github.io/catalogue/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://geheffe.github.io/catalogue/images/vignette_apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+
+<!-- Balise spécifique pour suggérer l'image à Google -->
+<meta name="thumbnail" content="https://geheffe.github.io/catalogue/images/vignette_apercu.jpg">
+
+ {{/* favicons */}}
+<link rel="shortcut icon" href="{{"favicon.ico" | relURL }}" />
+<link rel="icon" type="image/png" sizes="96x96" href="{{"favicon-96x96.png" | relURL }}"/>
+<link rel="icon" type="image/svg+xml" href="{{"favicon.svg" | relURL}}"/>
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}"/>
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T2GZF6D03D"></script>
 <script>
-/////////////////////////\\\\\\\  Menu   \\\\\\\///////////////////////////////////
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T2GZF6D03D');
+</script>
+
+<script>
+/////////////////////////\\\\\\\  Menu   \\\\\\\//////////////////
 
 document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.querySelector('.hamburger-menu');
@@ -65,10 +97,10 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-/////////////////////////\\\\\  fin de Menu  \\\/////////////////////////////////
+/////////////////////////\\\\\  fin de Menu  \\\//////////////////
 
-/////////////////////////\\\\\\ Zoom      \\\\\\/////////////////////////////////
-//////////////////// ZOOM PROGRESSIF À LA MOLETTE + DRAG ////////////////////////
+/////////////////////////\\\\\\ Zoom      \\\\\\//////////////////
+//////////////////// ZOOM PROGRESSIF À LA MOLETTE + DRAG /////////
 
 //console.log('🔍 Script zoom chargé');
 
