@@ -1,7 +1,7 @@
 ---
 title: "Affiches 2024"
 date: 2025-06-04T16:52:09+02:00
-weight: 110
+weight: 115
 albumthumb: "/affiches/2024/doelan_2024.jpg"
 draft: false
 ## Optional additional meta info for resources list

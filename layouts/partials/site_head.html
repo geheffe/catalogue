@@ -1,4 +1,9 @@
 <!-- Override this file in your site's layout to embed custom content in HEAD -->
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
 <!-- Titre de la page principal pour Google (dynamique via Hugo) -->
 <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
 <!-- (La description est gérée automatiquement par Hugo depuis config.toml) -->

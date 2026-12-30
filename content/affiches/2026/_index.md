@@ -1,8 +1,8 @@
 ---
 title: "Affiches 2026"
 date: 2026-02-04T17:16:06+02:00
-weight: 100
-albumthumb: "/affiches/2026/galerie_du_port-page001.jpg"
+weight: 105
+albumthumb: "/affiches/2026/temple_lesco-page001_v1.jpg"
 draft: false
 ## Optional additional meta info for resources list
 #  alt: Image alternative and screen-reader text
