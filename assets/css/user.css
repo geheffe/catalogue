@@ -29,10 +29,10 @@
 .titre-billet::after {
   content: "";
   position: absolute;
-  bottom: 8px;/* Remonte le trait juste sous "illet" (ajustez à 3px ou 5px si besoin) */
-  right: 0;
-  left: 1.5em; /* Décale le début du trait juste après le "B" */
-  border-bottom: 1px dotted red;
+  bottom: 6px;/* Remonte le trait juste sous "illet" (ajustez à 3px ou 5px si besoin) */
+  right: 0.8em;
+  left: 1.3em; /* Décale le début du trait juste après le "B" */
+  border-bottom: 1px dotted currentColor;
 }
    
    
