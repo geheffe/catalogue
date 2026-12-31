@@ -3,25 +3,36 @@
 /* ============================================
    Surcharges personnelles
    ============================================ */ 
-   
+
 .titre-billet {
-  display: inline-block; /* Indispensable pour que ::first-letter fonctionne sur un span */
+  display: inline-block; /* Débloque ::first-letter et float: left sur le span */
+  position: relative;
   color: red;
   font-family: Verdana, sans-serif;
   font-size: 100%;
-  text-decoration: underline dotted red 1px;
-  text-underline-offset: 4px; /* Réglez cette valeur (ex: 2px, 3px, 4px) pour ajuster la hauteur exacte */
-  margin-bottom: 15px; 
+  line-height: 1.2;
+  margin-bottom: 15px;
 }
 
 .titre-billet::first-letter {
-  font-family: 'Lora', Georgia, serif;
-  font-size: 145%;
+  float: left; /* Aligne le haut du "B" avec le haut du texte */
+  font-family: "Dancing Script", cursive;
+  font-size: 160%;
   font-weight: bold;
   font-style: italic;
-  /* Optionnel : décommentez la ligne ci-dessous si vous voulez le "B" en doré */
-  /* color: gold; */
-  margin-right: 1px; /* Ajustez cette valeur (ex: 1px, 2px, 3px)*/
+  line-height: 0.95; /* Ajuste le calage vertical du haut */
+  margin-right: 4px; /* Écarte légèrement le "B" de "illet" */
+  margin-top: 1px;
+}
+
+/* Soulignement pointillé uniquement après le "B" */
+.titre-billet::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;/* Remonte le trait juste sous "illet" (ajustez à 3px ou 5px si besoin) */
+  right: 0;
+  left: 1.5em; /* Décale le début du trait juste après le "B" */
+  border-bottom: 1px dotted red;
 }
    
    
@@ -316,7 +327,7 @@ strong {
     width: 100%;
     margin: 0;
     padding: 0.1em 0;
-    font-size: 1.2em;
+    font-size: 1.5em;
     color: #ffd700;
     background: rgba(36, 38, 41, 0.8); /* Fond semi-transparent */
     text-align: center;
@@ -325,7 +336,7 @@ strong {
 }
 @media screen and (max-width: 600px) {
     #main .thumb > h2 {
-        font-size: 0.7em; /* Taille réduite sur tablette */
+        font-size: 1.1em; /* Taille réduite sur tablette */
         margin-top: 0.1em; /* Espacement minimal */
         padding: 0.1em 0; /* Ajustement pour tablette */
         bottom: -0.1em; /* Position légèrement remontée */
