@@ -327,7 +327,7 @@ strong {
     width: 100%;
     margin: 0;
     padding: 0.1em 0;
-    font-size: 1.5em;
+    font-size: 1.2em;
     color: #ffd700;
     background: rgba(36, 38, 41, 0.8); /* Fond semi-transparent */
     text-align: center;
@@ -336,7 +336,7 @@ strong {
 }
 @media screen and (max-width: 600px) {
     #main .thumb > h2 {
-        font-size: 1.1em; /* Taille réduite sur tablette */
+        font-size: 0.6em; /* Taille réduite sur tablette */
         margin-top: 0.1em; /* Espacement minimal */
         padding: 0.1em 0; /* Ajustement pour tablette */
         bottom: -0.1em; /* Position légèrement remontée */
