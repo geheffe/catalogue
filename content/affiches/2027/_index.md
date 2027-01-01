@@ -14,5 +14,7 @@ resources:
   weight: 100
 - src: "/affiches/2027/galerie_du_port-page001.jpg"
   weight: 105
+- src: "/affiches/2027/Doelan_2027-page001.jpg"
+  weight: 110
 ---
 
